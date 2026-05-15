@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — Sales Forecasting System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="/static/css/style.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="/">
+                <i class="bi bi-graph-up-arrow me-2"></i>SalesForecast AI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="/dashboard">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/predict">Predict</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+
+        <div class="page-header mb-4">
+            <h2 class="fw-bold"><i class="bi bi-bar-chart-line me-2"></i>Analytics Dashboard</h2>
+            <p class="text-muted">Complete model performance and dataset insights</p>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-6 col-md-3">
+                <div class="metric-card border-blue">
+                    <div class="metric-label">Total Records</div>
+                    <div class="metric-value">{{ metrics.total_records }}</div>
+                    <div class="metric-sub"><i class="bi bi-database me-1"></i>Weekly entries</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="metric-card border-green">
+                    <div class="metric-label">Total Revenue</div>
+                    <div class="metric-value">{{ metrics.total_revenue }}</div>
+                    <div class="metric-sub"><i class="bi bi-currency-rupee me-1"></i>2021–2024</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="metric-card border-purple">
+                    <div class="metric-label">Total Profit</div>
+                    <div class="metric-value">{{ metrics.total_profit }}</div>
+                    <div class="metric-sub"><i class="bi bi-graph-up me-1"></i>Net earnings</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="metric-card border-orange">
+                    <div class="metric-label">Avg Margin</div>
+                    <div class="metric-value">{{ metrics.avg_margin }}</div>
+                    <div class="metric-sub"><i class="bi bi-percent me-1"></i>Profit margin</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-6">
+                <div class="model-card border-blue">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0"><i class="bi bi-robot me-2"></i>XGBoost Model</h5>
+                        {% if metrics.best_model == 'XGBoost' %}
+                        <span class="badge bg-success"><i class="bi bi-trophy me-1"></i>Best Model</span>
+                        {% endif %}
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <div class="mini-metric">
+                                <div class="mini-val text-primary">{{ metrics.xgb_accuracy }}%</div>
+                                <div class="mini-lbl">Accuracy</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="mini-metric">
+                                <div class="mini-val text-success">{{ metrics.xgb_mape }}%</div>
+                                <div class="mini-lbl">MAPE</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="mini-metric">
+                                <div class="mini-val">Rs.{{ "{:,.0f}".format(metrics.xgb_mae) }}</div>
+                                <div class="mini-lbl">MAE</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="mini-metric">
+                                <div class="mini-val">Rs.{{ "{:,.0f}".format(metrics.xgb_rmse) }}</div>
+                                <div class="mini-lbl">RMSE</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="model-card border-purple">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0"><i class="bi bi-activity me-2"></i>ARIMA Model</h5>
+                        {% if metrics.best_model == 'ARIMA' %}
+                        <span class="badge bg-success"><i class="bi bi-trophy me-1"></i>Best Model</span>
+                        {% endif %}
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <div class="mini-metric">
+                                <div class="mini-val text-primary">{{ metrics.arima_accuracy }}%</div>
+                                <div class="mini-lbl">Accuracy</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="mini-metric">
+                                <div class="mini-val text-success">{{ metrics.arima_mape }}%</div>
+                                <div class="mini-lbl">MAPE</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="mini-metric">
+                                <div class="mini-val">Rs.{{ "{:,.0f}".format(metrics.arima_mae) }}</div>
+                                <div class="mini-lbl">MAE</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="mini-metric">
+                                <div class="mini-val">Rs.{{ "{:,.0f}".format(metrics.arima_rmse) }}</div>
+                                <div class="mini-lbl">RMSE</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="info-card">
+                    <i class="bi bi-star-fill text-warning me-2"></i>
+                    <span class="fw-bold">Top Category:</span>
+                    <span class="ms-1">{{ metrics.top_category }}</span>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-card">
+                    <i class="bi bi-geo-alt-fill text-danger me-2"></i>
+                    <span class="fw-bold">Top Region:</span>
+                    <span class="ms-1">{{ metrics.top_region }}</span>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-card">
+                    <i class="bi bi-shop text-success me-2"></i>
+                    <span class="fw-bold">Top Channel:</span>
+                    <span class="ms-1">{{ metrics.top_channel }}</span>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="fw-bold mb-3"><i class="bi bi-images me-2"></i>Analysis Charts</h4>
+        <div class="row g-4">
+            {% set charts = [
+            ('01_revenue_over_time.png', 'Revenue Over Time'),
+            ('02_revenue_by_category.png', 'Revenue by Category'),
+            ('03_revenue_by_region.png', 'Revenue by Region'),
+            ('04_monthly_seasonality.png', 'Monthly Seasonality'),
+            ('05_top_products.png', 'Top Products'),
+            ('06_revenue_by_channel.png', 'Revenue by Channel'),
+            ('07_correlation_heatmap.png', 'Correlation Heatmap'),
+            ('08_yearly_revenue.png', 'Yearly Revenue'),
+            ('12_arima_forecast.png', 'ARIMA Forecast'),
+            ('15_xgboost_forecast.png', 'XGBoost Forecast'),
+            ('16_feature_importance.png', 'Feature Importance'),
+            ('19_model_comparison.png', 'Model Comparison'),
+            ('20_radar_comparison.png', 'Radar Comparison'),
+            ('21_combined_forecast.png', 'Combined Forecast')
+            ] %}
+            {% for filename, title in charts %}
+            <div class="col-md-6">
+                <div class="chart-card">
+                    <div class="chart-title">{{ title }}</div>
+                    <img src="/static/images/{{ filename }}" alt="{{ title }}" class="img-fluid rounded"
+                        onerror="this.style.display='none'" />
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <footer class="footer-custom mt-5">
+        <div class="container text-center">
+            <p class="mb-0"><strong>Sales Forecasting System</strong> — Final Year Major Project</p>
+            <p class="mt-1 text-muted small">Built with Python · XGBoost · ARIMA · Flask · Bootstrap</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

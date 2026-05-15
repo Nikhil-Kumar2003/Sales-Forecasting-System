@@ -1,0 +1,5 @@
+Metric,ARIMA,XGBoost,Winner
+MAE,"Rs.8,508,128","Rs.31,589",XGBoost
+RMSE,"Rs.10,488,040","Rs.165,529",XGBoost
+MAPE,23.35%,4.63%,XGBoost
+Accuracy,76.65%,95.37%,XGBoost

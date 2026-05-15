@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales Forecasting System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="/static/css/style.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="/">
+                <i class="bi bi-graph-up-arrow me-2"></i>SalesForecast AI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/dashboard">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/predict">Predict</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container text-center">
+            <div class="hero-badge mb-3">
+                <i class="bi bi-cpu me-1"></i> Powered by XGBoost + ARIMA
+            </div>
+            <h1 class="hero-title">Sales Forecasting System</h1>
+            <p class="hero-subtitle">
+                Predict future revenue using Machine Learning and Time Series Analysis.
+                Built with Python, XGBoost, ARIMA, and Flask.
+            </p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
+                <a href="/predict" class="btn btn-hero-primary">
+                    <i class="bi bi-lightning-charge-fill me-2"></i>Start Forecasting
+                </a>
+                <a href="/dashboard" class="btn btn-hero-outline">
+                    <i class="bi bi-bar-chart-line me-2"></i>View Dashboard
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-3">
+                    <div class="stat-card text-center">
+                        <div class="stat-icon bg-blue">
+                            <i class="bi bi-bullseye"></i>
+                        </div>
+                        <div class="stat-value">{{ xgb_accuracy }}%</div>
+                        <div class="stat-label">XGBoost Accuracy</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card text-center">
+                        <div class="stat-icon bg-purple">
+                            <i class="bi bi-graph-up"></i>
+                        </div>
+                        <div class="stat-value">{{ arima_accuracy }}%</div>
+                        <div class="stat-label">ARIMA Accuracy</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card text-center">
+                        <div class="stat-icon bg-green">
+                            <i class="bi bi-trophy-fill"></i>
+                        </div>
+                        <div class="stat-value">{{ best_model }}</div>
+                        <div class="stat-label">Best Model</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card text-center">
+                        <div class="stat-icon bg-orange">
+                            <i class="bi bi-calendar3"></i>
+                        </div>
+                        <div class="stat-value">4 Yrs</div>
+                        <div class="stat-label">Training Data</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">How It Works</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-num">01</div>
+                        <div class="feature-icon"><i class="bi bi-database-fill"></i></div>
+                        <h5 class="fw-bold mt-3">Data Collection</h5>
+                        <p class="text-muted">10,450 weekly sales records across 10 products, 5 regions, and 4 sales
+                            channels from 2021–2024.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-num">02</div>
+                        <div class="feature-icon"><i class="bi bi-gear-fill"></i></div>
+                        <h5 class="fw-bold mt-3">ML Processing</h5>
+                        <p class="text-muted">Feature engineering with lag values, rolling averages, and seasonal
+                            indicators. Trained on ARIMA and XGBoost models.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-num">03</div>
+                        <div class="feature-icon"><i class="bi bi-graph-up-arrow"></i></div>
+                        <h5 class="fw-bold mt-3">Forecast Output</h5>
+                        <p class="text-muted">Get week-by-week revenue and profit forecasts with visual charts
+                            instantly.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Technologies Used</h2>
+            <div class="row g-3 justify-content-center">
+                <div class="col-6 col-md-2">
+                    <div class="tech-badge">
+                        <i class="bi bi-filetype-py"></i> Python
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="tech-badge">
+                        <i class="bi bi-table"></i> Pandas
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="tech-badge">
+                        <i class="bi bi-robot"></i> XGBoost
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="tech-badge">
+                        <i class="bi bi-activity"></i> ARIMA
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="tech-badge">
+                        <i class="bi bi-flask"></i> Flask
+                    </div>
+                </div>
+                <div class="col-6 col-md-2">
+                    <div class="tech-badge">
+                        <i class="bi bi-bootstrap"></i> Bootstrap
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-custom">
+        <div class="container text-center">
+            <p class="mb-0">
+                <i class="bi bi-graph-up-arrow me-1"></i>
+                <strong>Sales Forecasting System</strong> — Final Year Major Project
+            </p>
+            <p class="mt-1 text-muted small">Built with Python · XGBoost · ARIMA · Flask · Bootstrap</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
